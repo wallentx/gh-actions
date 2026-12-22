@@ -6,6 +6,8 @@ Automatically generates and updates README.md indexes for reusable workflows and
 
 The same generator can index documentation, packages, examples, or other files and directories. All repository text comes from inputs; the default sections provide an optional GitHub Actions layout.
 
+Compatibility with some branch protection settings requires testing.
+
 ## Inputs
 
 All inputs are optional. Text inputs accept literal Markdown, including multiline YAML blocks. Empty text inputs omit that block.

@@ -2,11 +2,9 @@
 
 ## Description
 
-Automatically generates and updates README.md indexes for reusable workflows and composite actions.
+Automatically generates and updates README.md indexes for reusable workflows and composite actions. Compatibility with some branch protection settings requires testing.
 
 The same generator can index documentation, packages, examples, or other files and directories. All repository text comes from inputs; the default sections provide an optional GitHub Actions layout.
-
-Compatibility with some branch protection settings requires testing.
 
 ## Inputs
 

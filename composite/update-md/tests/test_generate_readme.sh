@@ -51,7 +51,12 @@ assert_readme() {
 new_workspace dogfood
 cp -R "$SOURCE_ROOT/.github" "$SOURCE_ROOT/composite" "$GITHUB_WORKSPACE/"
 load_inputs "$TEST_ROOT/caller.json"
-assert_readme "$TEST_ROOT/original.md" 'repository caller reproduces README.md byte for byte'
+# The checked-in index can lag behind PR changes until the push to main.
+run_action </dev/null
+cp "$GITHUB_WORKSPACE/$INPUT_README_PATH" "$TEST_ROOT/first-run.md"
+grep -Fq '](./.github/workflows/' "$TEST_ROOT/first-run.md" || fail 'Repository index has no workflow links'
+grep -Fq '](./composite/' "$TEST_ROOT/first-run.md" || fail 'Repository index has no composite action links'
+assert_readme "$TEST_ROOT/first-run.md" 'repository caller produces identical output on a second run'
 
 new_workspace docs
 mkdir -p "$GITHUB_WORKSPACE/docs/sub" "$GITHUB_WORKSPACE/docs/private"

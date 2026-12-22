@@ -1,4 +1,4 @@
-# Description: Tests parameterized README generation and the unchanged repository README fixture.
+# Description: Tests parameterized README generation and verifies that repeated runs produce the same repository index.
 name: Test Update Markdown Index
 
 on:
